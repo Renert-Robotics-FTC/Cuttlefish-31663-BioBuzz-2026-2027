@@ -6,13 +6,13 @@ import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.teamcode.subsystems.DriveConstants;
-import org.firstinspires.ftc.teamcode.subsystems.HaochenShooter;
+//import org.firstinspires.ftc.teamcode.subsystems.HaochenShooter;
 
 @Autonomous(name = "Cuttlefish Auto", group = "Cuttlefish")
 public class auto_1tip_park extends LinearOpMode {
     @Override
     public void runOpMode(){
-        HaochenShooter shoot = new HaochenShooter(hardwareMap);
+       // HaochenShooter shoot = new HaochenShooter(hardwareMap);
         DcMotor fl = hardwareMap.get(DcMotor.class, DriveConstants.FRONT_LEFT_NAME);
         DcMotor fr = hardwareMap.get(DcMotor.class, DriveConstants.FRONT_RIGHT_NAME);
         DcMotor bl = hardwareMap.get(DcMotor.class, DriveConstants.BACK_LEFT_NAME);
@@ -35,23 +35,18 @@ public class auto_1tip_park extends LinearOpMode {
         waitForStart();
         runtime.reset();
         while (opModeIsActive()){
-            if(runtime.seconds() > 14){
+            if(runtime.seconds() > 12.5){
                 fl.setPower(0);
                 fr.setPower(0);
                 bl.setPower(0);
                 br.setPower(0);
             }
-            else if(runtime.seconds() > 13.5){
+
+            else if(runtime.seconds() > 12){
                 fl.setPower(0.5);
                 fr.setPower(-0.5);
                 bl.setPower(0.5);
                 br.setPower(-0.5);
-            }
-            else if (runtime.seconds()>12) {
-                fl.setPower(0.5);
-                fr.setPower(.5);
-                bl.setPower(.5);
-                br.setPower(.5);
             }
 
             else if (runtime.seconds()>8.25) {
@@ -61,18 +56,18 @@ public class auto_1tip_park extends LinearOpMode {
                 br.setPower(-0.05);
 
             }else if(runtime.seconds() > 7) {
-                shoot.FlywheelVelocity(false);
+                //shoot.FlywheelVelocity(false);
                 motor.setPower(0);
 
-                fl.setPower(-0.05);
+                fl.setPower(-0.1);
                 fr.setPower(0.75);
                 bl.setPower(0.75);
-                br.setPower(-0.05);
+                br.setPower(-0.1);
             } else if(runtime.seconds() > 4){
-                shoot.FlywheelVelocity(true);
+                //shoot.FlywheelVelocity(true);
                 motor.setPower(1);
             }else {
-                shoot.FlywheelVelocity(true);
+                //shoot.FlywheelVelocity(true);
             }
             telemetry.addData("time",runtime.seconds());
             telemetry.update();

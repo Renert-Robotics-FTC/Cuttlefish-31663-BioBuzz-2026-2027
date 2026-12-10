@@ -1,5 +1,5 @@
 package org.firstinspires.ftc.teamcode.subsystems;
-
+/*
 public class ConstantFile {
     public static class ShooterConstants{
         public static final double TargetVelocity = -1460;
@@ -19,3 +19,4 @@ public class ConstantFile {
         public static final double PowerConstant = 0.01; //can be adjusted later on
     }
 }
+*/

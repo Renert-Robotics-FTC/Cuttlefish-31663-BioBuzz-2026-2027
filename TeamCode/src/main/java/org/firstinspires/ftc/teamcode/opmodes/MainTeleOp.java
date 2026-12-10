@@ -2,82 +2,26 @@ package org.firstinspires.ftc.teamcode.opmodes;
 
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
-import org.firstinspires.ftc.teamcode.subsystems.DriveConstants;
-import org.firstinspires.ftc.teamcode.subsystems.DriveSubsystem;
-import org.firstinspires.ftc.teamcode.subsystems.HaochenShooter;
-import org.firstinspires.ftc.teamcode.subsystems.IntakeSubsystem;
 
-@TeleOp(name = "Cuttlefish Teleop", group = "Cuttlefish")
+import org.firstinspires.ftc.teamcode.subsystems.DriveSubsystem;
+
+@TeleOp(name = "Robot Centric Drive")
 public class MainTeleOp extends LinearOpMode {
 
     @Override
-    public void runOpMode() throws InterruptedException {
-        DriveSubsystem drive = new DriveSubsystem(hardwareMap);
-        HaochenShooter shoot = new HaochenShooter(hardwareMap);
-        IntakeSubsystem intake = new IntakeSubsystem(hardwareMap);
+    public void runOpMode() {
 
-        boolean shouldShoot = false;
-        boolean shouldBlock = false;
-        boolean wasBPressed = false;
-        boolean wasBumperPressed = false;
-        boolean wasDpadPressed = false;
+
+        DriveSubsystem drive = new DriveSubsystem(hardwareMap);
 
         waitForStart();
 
         while (opModeIsActive()) {
-            if (gamepad2.b && !wasBPressed) {
-                shouldShoot = !shouldShoot;
-            }
-            wasBPressed = gamepad2.b;
-            if (gamepad2.right_bumper && !wasBumperPressed) {
-                shouldBlock = !shouldBlock;
-            }
-            wasBumperPressed = gamepad2.right_bumper;
-            if (!wasDpadPressed) {
-                if (gamepad2.dpad_up) {
-                    shoot.VelocityIncrease();
-                } else if (gamepad2.dpad_down) {
-                    shoot.VelocityDecrease();
-                }
-            }
-            wasDpadPressed = gamepad2.dpad_up || gamepad2.dpad_down;
 
-            shoot.FlywheelVelocity(shouldShoot);
+            double y = -gamepad1.left_stick_y;
+            double x = gamepad1.right_stick_x;
 
-            if (shouldBlock) {
-                shoot.Block();
-            } else {
-                shoot.Unblock();
-            }
-            drive.drive(
-                    deadband(-gamepad1.left_stick_y),
-                    deadband(gamepad1.left_stick_x),
-                    deadband(gamepad1.right_stick_x),
-                    DriveConstants.DRIVE_POWER
-            );
-
-            intake.update(gamepad1.left_bumper, gamepad1.right_trigger_pressed);
-
-            telemetry.addData("Blocker position", shoot.servoPosition());
-            telemetry.addData("Shooter velocity", shoot.shooterVelocity());
-            telemetry.update();
-            idle();
+            drive.driveRobotCentric(y, x);
         }
-
-        drive.stop();
-        intake.update(false,false);
-        shoot.FlywheelVelocity(false);
-        shoot.Block();
-    }
-
-    private static double deadband(double value) {
-        double magnitude = Math.abs(value);
-        if (magnitude <= DriveConstants.STICK_DEADBAND) return 0;
-
-        return Math.copySign(
-                (magnitude - DriveConstants.STICK_DEADBAND)
-                        / (1 - DriveConstants.STICK_DEADBAND),
-                value
-        );
     }
 }

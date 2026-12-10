@@ -30,7 +30,7 @@ import com.qualcomm.robotcore.hardware.Servo;
     method to increase shooter velocity offset
     In teleop: when driver presses button, then call the method
  */
-
+/*
 public class HaochenShooter {
     double offset = 0;
     public DcMotor shooterMotor1;
@@ -100,3 +100,4 @@ public class HaochenShooter {
 
 
 }
+*/
