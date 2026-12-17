@@ -6,16 +6,13 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 
-// Field-centric mecanum drive. The TeleOp tells it which field direction is "forward".
 
 public class DriveSubsystem {
     private DcMotor fl, fr, bl, br;
     private GoBildaPinpointDriver pinpoint;
 
-    // Where the robot starts on the field. Set by the TeleOp (red or blue).
     private double startX, startY, startHeading;
 
-    // Which field direction is "forward" on the stick, in degrees (same angles as the start heading).
     private double driverForward;
 
     public DriveSubsystem(HardwareMap hardwareMap) {
@@ -45,10 +42,9 @@ public class DriveSubsystem {
         br.setDirection(DriveConstants.BACK_RIGHT_DIRECTION);
 
         pinpoint = hardwareMap.get(GoBildaPinpointDriver.class, DriveConstants.PINPOINT_NAME);
-        // Tell the Pinpoint about the odometry pods so it can track position.
-        pinpoint.setOffsets(0, 0, DistanceUnit.MM); // where the pods are on the robot (measure later)
-        pinpoint.setEncoderResolution(GoBildaPinpointDriver.GoBildaOdometryPods.goBILDA_4_BAR_POD);
-        pinpoint.setEncoderDirections(GoBildaPinpointDriver.EncoderDirection.FORWARD,
+        pinpoint.setOffsets(2.5, -62.5, DistanceUnit.MM);
+        pinpoint.setEncoderResolution(GoBildaPinpointDriver.GoBildaOdometryPods.goBILDA_SWINGARM_POD);
+        pinpoint.setEncoderDirections(GoBildaPinpointDriver.EncoderDirection.REVERSED,
                                       GoBildaPinpointDriver.EncoderDirection.FORWARD);
         pinpoint.resetPosAndIMU();
     }
@@ -64,14 +60,11 @@ public class DriveSubsystem {
         driverForward = heading;
     }
 
-    // Work out where the robot is on the field and save it in SavedPosition.
     private void recordPosition() {
-        // The Pinpoint measures from where the robot started, with X = the way it was facing.
         double pinpointX = pinpoint.getPosition().getX(DistanceUnit.INCH);
         double pinpointY = pinpoint.getPosition().getY(DistanceUnit.INCH);
         double turned = pinpoint.getPosition().getHeading(AngleUnit.DEGREES);
 
-        // Turn that into a position on the field.
         double angle = Math.toRadians(startHeading);
         double fieldX = startX + pinpointX * Math.cos(angle) - pinpointY * Math.sin(angle);
         double fieldY = startY + pinpointX * Math.sin(angle) + pinpointY * Math.cos(angle);
@@ -80,7 +73,6 @@ public class DriveSubsystem {
         SavedPosition.save(fieldX, fieldY, fieldHeading);
     }
 
-    // How far the robot is from the nearest hive, in inches.
     public double distanceToHive() {
         double nearest = 0;
 
@@ -105,7 +97,6 @@ public class DriveSubsystem {
             return;
         }
 
-        // How far the robot has turned away from the driver's "forward" direction.
         double turned = pinpoint.getPosition().getHeading(AngleUnit.DEGREES);
         double heading = Math.toRadians(turned + startHeading - driverForward);
 
